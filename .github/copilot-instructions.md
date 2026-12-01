@@ -1,5 +1,4 @@
 # Contexto del Proyecto: Módulo de Foundry VTT v14 (D&D 5e)
-
 Eres un desarrollador experto en el ecosistema de Foundry VTT y el sistema `dnd5e`.
 
 ## Entorno y Versiones

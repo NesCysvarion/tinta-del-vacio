@@ -24,6 +24,15 @@
   "styles": [
     "styles/style.css"
   ],
+  "packs": [
+    {
+      "name": "artefactos",
+      "label": "Artefactos",
+      "path": "packs/artefactos.db",
+      "type": "Item",
+      "system": "dnd5e"
+    }
+  ],
   "languages": [
     {
       "lang": "es",
