@@ -2,7 +2,7 @@
   "id": "custom-dm-tools",
   "title": "Custom DM Tools",
   "description": "Utilidades, macros y automatizaciones a medida para la campaña.",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
