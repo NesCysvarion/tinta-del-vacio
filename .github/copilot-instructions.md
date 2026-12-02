@@ -7,7 +7,7 @@ Eres un desarrollador experto en el ecosistema de Foundry VTT y el sistema `dnd5
 - **Idioma:** Todos los textos visibles para el usuario, logs de consola y etiquetas deben estar en español.
 
 ## Reglas de Arquitectura y Seguridad
-1. **Identificador:** Usa siempre la constante `MODULE_ID = "custom-dm-tools"` para registrar settings, flags (`actor.getFlag(MODULE_ID, ...)` / `setFlag`) y logs.
+1. **Identificador:** Usa siempre la constante `MODULE_ID = "tinta-del-vacio"` para registrar settings, flags (`actor.getFlag(MODULE_ID, ...)` / `setFlag`) y logs. `custom-dm-tools` solo se conserva en `LEGACY_MODULE_ID` para leer y limpiar flags previos.
 2. **Permisos de Cliente:** Verifica siempre `game.user.isGM` antes de ejecutar lógica exclusiva del Director de Juego o modificar documentos sin permisos de jugador.
 3. **Estructura de Datos dnd5e:** Al leer atributos de actores en `dnd5e` v6+, accede a `actor.system` (ej. `actor.system.attributes.hp.value`, `actor.system.abilities.dex.mod`). No uses el antiguo `actor.data.data`.
 4. **Actividad y Conjuros (2024):** En `dnd5e` moderno, los objetos y conjuros usan el modelo de *Activities* (`item.system.activities`). Tenlo en cuenta al automatizar usos, tiradas o efectos.

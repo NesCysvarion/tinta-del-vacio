@@ -1,4 +1,5 @@
-const MODULE_ID = "custom-dm-tools";
+const MODULE_ID = "tinta-del-vacio";
+const LEGACY_MODULE_ID = "custom-dm-tools";
 
 Hooks.once("init", () => {
   console.log(`${MODULE_ID} | Inicializando módulo a medida`);
@@ -14,7 +15,8 @@ Hooks.once("ready", () => {
 });
 
 function esQuiebreDeLaLey(item) {
-  return item?.flags?.[MODULE_ID]?.objectId === "quiebre-de-la-ley";
+  return item?.flags?.[MODULE_ID]?.objectId === "quiebre-de-la-ley"
+    || item?.flags?.[LEGACY_MODULE_ID]?.objectId === "quiebre-de-la-ley";
 }
 
 const activacionesEnProceso = new Set();
@@ -110,21 +112,27 @@ function convertirAtaqueEnAutomaticoYCritico(roll) {
   roll.total = 20;
 }
 
-Hooks.on("dnd5e.rollAttack", (item, roll) => {
+Hooks.on("dnd5e.rollAttack", async (item, roll) => {
   const actor = item?.actor;
   if (!actor) return;
 
-  const siguienteAtaque = actor.getFlag(MODULE_ID, "proximoAtaqueAutomatico");
+  const siguienteAtaque = actor.getFlag(MODULE_ID, "proximoAtaqueAutomatico")
+    ?? actor.getFlag(LEGACY_MODULE_ID, "proximoAtaqueAutomatico");
   if (siguienteAtaque?.activo) {
     convertirAtaqueEnAutomaticoYCritico(roll);
-    actor.unsetFlag(MODULE_ID, "proximoAtaqueAutomatico");
+    await Promise.all([
+      actor.unsetFlag(MODULE_ID, "proximoAtaqueAutomatico"),
+      actor.unsetFlag(LEGACY_MODULE_ID, "proximoAtaqueAutomatico")
+    ]);
     return;
   }
 
   const objetivos = [...(game.user.targets ?? [])];
   for (const token of objetivos) {
     const objetivo = token.actor;
-    if (!objetivo?.getFlag(MODULE_ID, "ataquesAutomaticosContraPortador")?.activo) continue;
+    const vulnerabilidad = objetivo?.getFlag(MODULE_ID, "ataquesAutomaticosContraPortador")
+      ?? objetivo?.getFlag(LEGACY_MODULE_ID, "ataquesAutomaticosContraPortador");
+    if (!vulnerabilidad?.activo) continue;
     convertirAtaqueEnAutomaticoYCritico(roll);
   }
 });
@@ -133,8 +141,12 @@ Hooks.on("combatTurn", async (combat, combatant) => {
   const actor = combatant?.actor;
   if (!actor) return;
 
-  const vulnerability = actor.getFlag(MODULE_ID, "ataquesAutomaticosContraPortador");
+  const vulnerability = actor.getFlag(MODULE_ID, "ataquesAutomaticosContraPortador")
+    ?? actor.getFlag(LEGACY_MODULE_ID, "ataquesAutomaticosContraPortador");
   if (vulnerability?.activo && vulnerability.hastaTurnoDeActor === actor.id) {
-    await actor.unsetFlag(MODULE_ID, "ataquesAutomaticosContraPortador");
+    await Promise.all([
+      actor.unsetFlag(MODULE_ID, "ataquesAutomaticosContraPortador"),
+      actor.unsetFlag(LEGACY_MODULE_ID, "ataquesAutomaticosContraPortador")
+    ]);
   }
 });
