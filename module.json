@@ -27,7 +27,7 @@
   "packs": [
     {
       "name": "artefactos",
-      "label": "Artefactos",
+      "label": "Tinta del Vacío",
       "path": "packs/artefactos.db",
       "type": "Item",
       "system": "dnd5e"
