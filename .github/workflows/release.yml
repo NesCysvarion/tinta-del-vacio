@@ -1,0 +1,31 @@
+name: Publicar módulo
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@v4
+
+      - name: Validar etiqueta y crear paquete
+        shell: bash
+        run: |
+          VERSION="$(node -p "require('./module.json').version")"
+          if [[ "$GITHUB_REF_NAME" != "v$VERSION" ]]; then
+            echo "::error::La etiqueta debe ser v$VERSION para coincidir con module.json"
+            exit 1
+          fi
+          git archive --format=zip --output=tinta-del-vacio.zip --prefix=tinta-del-vacio/ HEAD module.json lang packs scripts styles
+
+      - name: Publicar release de GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" tinta-del-vacio.zip --title "Tinta del Vacío $GITHUB_REF_NAME" --generate-notes

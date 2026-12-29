@@ -2,7 +2,10 @@
   "id": "tinta-del-vacio",
   "title": "Tinta del Vacío",
   "description": "Utilidades, macros y automatizaciones a medida para la campaña.",
-  "version": "0.0.1",
+  "url": "https://github.com/NesCysvarion/tinta-del-vacio",
+  "manifest": "https://raw.githubusercontent.com/NesCysvarion/tinta-del-vacio/main/module.json",
+  "download": "https://github.com/NesCysvarion/tinta-del-vacio/releases/latest/download/tinta-del-vacio.zip",
+  "version": "0.0.2",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
